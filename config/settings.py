@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 import os
 from pathlib import Path
+from dotenv import load_dotenv, find_dotenv
 
 from django.core.exceptions import ImproperlyConfigured
 
@@ -31,11 +32,11 @@ def _env_bool(nome, padrao):
 # Em produção defina as variáveis de ambiente (veja .env.example):
 #   DJANGO_DEBUG=False, DJANGO_SECRET_KEY=<chave longa e aleatória>,
 #   DJANGO_ALLOWED_HOSTS=meudominio.com.br
-DEBUG = _env_bool("DJANGO_DEBUG", True)
+DEBUG = os.getenv("DEBUG", "True") == "True"
 
 # A chave abaixo só vale para desenvolvimento local (DEBUG=True).
 _CHAVE_DEV = 'django-insecure-2+rb67z^pi!+pqichs^$0qjkiykq3zfiydn7z%jv_0blrnpu#9'
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", _CHAVE_DEV)
+SECRET_KEY = os.getenv("SECRET_KEY", "django-insecure-chave-local")
 
 
 # SECURITY WARNING: don't run with debug turned on in production!
@@ -44,12 +45,7 @@ if not DEBUG and SECRET_KEY == _CHAVE_DEV:
         "Defina DJANGO_SECRET_KEY com uma chave própria quando DEBUG=False."
     )
 
-ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",")
-    if host.strip()
-]
-
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 # Application definition
 
 INSTALLED_APPS = [
@@ -96,12 +92,25 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-         'NAME': os.environ.get("DJANGO_DB_PATH", BASE_DIR / 'db.sqlite3'),
+if os.getenv("DB_ENGINE") == "mysql":  # MariaDB
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "OPTIONS": {"sql_mode": "traditional"},
+            "NAME": os.getenv("DB_NAME"),
+            "USER": os.getenv("DB_USER"),
+            "PASSWORD": os.getenv("DB_PASSWORD"),
+            "HOST": "localhost",
+            "PORT": "3306",
+        }
     }
-}
+else:  # SQLite
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 
 # Password validation
@@ -138,7 +147,11 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = 'static/'  
+STATIC_ROOT = os.getenv("STATIC_ROOT", BASE_DIR / "staticfiles")
+
+MEDIA_URL = "media/"
+MEDIA_ROOT = os.getenv("MEDIA_ROOT", BASE_DIR / "media")
 
 
 # Email
