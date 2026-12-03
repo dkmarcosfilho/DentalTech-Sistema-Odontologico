@@ -29,20 +29,18 @@ def _env_bool(nome, padrao):
         return padrao
     return valor.strip().lower() in {"1", "true", "yes", "on", "sim"}
 
-# Em produção defina as variáveis de ambiente (veja .env.example):
-#   DJANGO_DEBUG=False, DJANGO_SECRET_KEY=<chave longa e aleatória>,
-#   DJANGO_ALLOWED_HOSTS=meudominio.com.br
+# Em produção, as variáveis ficam no arquivo .env do servidor (veja .env.example):
+#   DEBUG=False, SECRET_KEY=<chave longa e aleatória>, ALLOWED_HOSTS=<ip ou domínio>
 DEBUG = os.getenv("DEBUG", "True") == "True"
 
 # A chave abaixo só vale para desenvolvimento local (DEBUG=True).
-_CHAVE_DEV = 'django-insecure-2+rb67z^pi!+pqichs^$0qjkiykq3zfiydn7z%jv_0blrnpu#9'
-SECRET_KEY = os.getenv("SECRET_KEY", "django-insecure-chave-local")
-
+_CHAVE_DEV = "django-insecure-chave-local"
+SECRET_KEY = os.getenv("SECRET_KEY", _CHAVE_DEV)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 if not DEBUG and SECRET_KEY == _CHAVE_DEV:
     raise ImproperlyConfigured(
-        "Defina DJANGO_SECRET_KEY com uma chave própria quando DEBUG=False."
+        "Defina SECRET_KEY no arquivo .env com uma chave própria quando DEBUG=False."
     )
 
 ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
@@ -147,7 +145,7 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'  
+STATIC_URL = "static/"
 STATIC_ROOT = os.getenv("STATIC_ROOT", BASE_DIR / "staticfiles")
 
 MEDIA_URL = "media/"
@@ -157,11 +155,25 @@ MEDIA_ROOT = os.getenv("MEDIA_ROOT", BASE_DIR / "media")
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+if os.getenv("EMAIL_USER"):  # envia pelo Gmail
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+            "OPTIONS": {
+                "host": "smtp.gmail.com",
+                "port": 587,
+                "use_tls": True,
+                "username": os.getenv("EMAIL_USER"),
+                "password": os.getenv("EMAIL_PASSWORD"),
+            },
+        },
+    }
+else:  # exibe os e-mails no terminal
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.console.EmailBackend",
+        },
+    }
 
 LOGIN_URL = "DentalTech:login"
 LOGIN_REDIRECT_URL = "DentalTech:dashboard"
@@ -181,9 +193,14 @@ PERMITIR_AUTOCADASTRO = _env_bool("DENTALTECH_AUTOCADASTRO", True)
 # Itens por página nas listagens.
 ITENS_POR_PAGINA = 20
 
-# Endurecimento básico quando DEBUG=False (HTTPS atrás de proxy/servidor).
+# Endurecimento básico quando DEBUG=False.
+# Cookies "secure" só são enviados via HTTPS: com acesso por http://<ip> (sem
+# certificado) o login/CSRF deixa de funcionar. Defina USE_HTTPS=True no .env
+# somente depois de configurar HTTPS no Nginx.
+USE_HTTPS = os.getenv("USE_HTTPS", "False") == "True"
+
 if not DEBUG:
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
+    SESSION_COOKIE_SECURE = USE_HTTPS
+    CSRF_COOKIE_SECURE = USE_HTTPS
     SECURE_CONTENT_TYPE_NOSNIFF = True
     SECURE_REFERRER_POLICY = "same-origin"
