@@ -16,6 +16,8 @@ from dotenv import load_dotenv, find_dotenv
 
 from django.core.exceptions import ImproperlyConfigured
 
+load_dotenv(find_dotenv())
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -191,7 +193,7 @@ LOGOUT_REDIRECT_URL = "DentalTech:login"
 PERMITIR_AUTOCADASTRO = _env_bool("DENTALTECH_AUTOCADASTRO", True)
 
 # Itens por página nas listagens.
-ITENS_POR_PAGINA = 20
+ITENS_POR_PAGINA = 10
 
 # Endurecimento básico quando DEBUG=False.
 # Cookies "secure" só são enviados via HTTPS: com acesso por http://<ip> (sem
