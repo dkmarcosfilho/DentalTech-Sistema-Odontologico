@@ -1,9 +1,10 @@
-# Documentação do projeto
 
-Esta pasta reúne os diagramas e protótipos utilizados no
-desenvolvimento do sistema.
+## Documentação
 
-## Conteúdo
+A documentação do DentalTech está disponível na pasta `docs/`.
 
-- [Diagramas](diagramas/)
-- [Protótipos](prototipos/)
+- [Manual do Usuário](docs/usuario/index.md)
+- [Manual Técnico](docs/tecnico/README.md)
+- [Arquitetura e Infraestrutura](docs/tecnico/arquitetura.md)
+- [Instalação e Execução](docs/tecnico/instalacao.md)
+- [Site da Documentação](docs/index.md)
