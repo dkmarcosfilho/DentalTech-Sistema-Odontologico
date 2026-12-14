@@ -1980,3 +1980,10 @@ dd {
     margin-top: 4px;
     font-weight: 500;
 }
+/* Modal e carregamento (AJAX) */
+.modal { width: min(640px, 94vw); max-height: 90vh; margin: auto; padding: 20px; border: 0; border-radius: 16px; background: var(--bg); color: var(--ink); }
+.modal::backdrop { background: rgba(58, 42, 30, .55); }
+.modal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.modal-close { border: 0; background: none; font-size: 28px; cursor: pointer; color: inherit; }
+.modal .card { max-width: none; margin: 0; }
+main[aria-busy="true"] { opacity: .6; cursor: progress; }
