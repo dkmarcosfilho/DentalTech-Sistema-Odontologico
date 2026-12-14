@@ -51,7 +51,7 @@ Abra o navegador e acesse o endereço disponibilizado pelo responsável pela ins
 
 O sistema apresentará a tela de login.
 
-**[Inserir imagem: tela de login]**
+![Tela de login do DentalTech](imagens/login.png)
 
 ### 3.2. Realizando login
 
@@ -75,7 +75,7 @@ Quando o cadastro estiver habilitado, será possível acessar a página de solic
 
 A solicitação não representa liberação imediata do acesso. O administrador precisa aprovar e ativar a conta.
 
-**[Inserir imagem: tela de solicitação de cadastro]**
+![Tela de cadastro do DentalTech](imagens/cadastro.png)
 
 ## 4. Conhecendo a interface
 
@@ -83,7 +83,7 @@ Após realizar o login, o usuário será direcionado à página inicial do siste
 
 A interface apresenta um menu de navegação lateral com acesso às funcionalidades disponíveis para o perfil autenticado.
 
-**[Inserir imagem: dashboard completo, com o menu lateral visível]**
+![Dashboard do DentalTech](imagens/dashboard.png)
 
 Entre as áreas do sistema estão:
 
@@ -112,7 +112,7 @@ Para consultar pacientes:
 
 O sistema apresentará os registros correspondentes à pesquisa.
 
-**[Inserir imagem: listagem de pacientes]**
+![Listagem de pacientes](imagens/pacientes.png)
 
 ### 5.2. Cadastrando um paciente
 
@@ -126,7 +126,7 @@ Para cadastrar um novo paciente:
 
 Após o cadastro, o paciente deverá aparecer na listagem.
 
-**[Inserir imagem: formulário de cadastro de paciente]**
+![Formulário de cadastro de paciente](imagens/paciente-form.png)
 
 ### 5.3. Consultando e editando pacientes
 
@@ -139,8 +139,6 @@ Para consultar as informações:
 Quando houver permissão, será possível acessar a edição do cadastro.
 
 Após realizar alterações, salve as informações.
-
-**[Inserir imagem: detalhes do paciente]**
 
 ## 6. Prontuário e informações clínicas
 
@@ -157,7 +155,7 @@ Para consultá-lo:
 3. Acesse a área de prontuário;
 4. Consulte as informações disponíveis.
 
-**[Inserir imagem: prontuário do paciente]**
+![Prontuário do paciente](imagens/prontuario.png)
 
 ### 6.2. Anamnese
 
@@ -170,7 +168,7 @@ Para acessá-la:
 3. Consulte ou preencha os campos disponíveis;
 4. Salve as informações, quando houver permissão de edição.
 
-**[Inserir imagem: formulário de anamnese]**
+![Formulário de anamnese](imagens/anamnese.png)
 
 ### 6.3. Odontograma
 
@@ -184,7 +182,7 @@ Para utilizá-lo:
 4. Escolha o dente que deseja consultar;
 5. Consulte ou registre as informações disponibilizadas.
 
-**[Inserir imagem: odontograma]**
+![Odontograma](imagens/odontograma.png)
 
 ### 6.4. Tratamentos
 
@@ -197,7 +195,7 @@ Para acessar:
 3. Consulte os registros apresentados;
 4. Utilize as opções de gerenciamento disponíveis, quando autorizado.
 
-**[Inserir imagem: tratamentos do paciente]**
+![Tratamentos do paciente](imagens/tratamentos.png)
 
 ## 7. Gerenciamento de dentistas
 
@@ -212,7 +210,7 @@ Para acessar:
 
 Os administradores podem realizar operações de cadastro, edição e exclusão, conforme as permissões disponíveis.
 
-**[Inserir imagem: listagem de dentistas]**
+![Listagem de dentistas](imagens/dentistas.png)
 
 ## 8. Agenda e agendamentos
 
@@ -226,7 +224,7 @@ Para consultar os agendamentos:
 4. Selecione o período ou a situação desejada;
 5. Consulte os resultados.
 
-**[Inserir imagem: agenda do sistema]**
+![Agenda do sistema](imagens/agenda.png)
 
 ### 8.2. Cadastrando um agendamento
 
@@ -241,7 +239,7 @@ Para realizar um novo agendamento:
 
 O agendamento deverá ser apresentado na listagem.
 
-**[Inserir imagem: formulário de agendamento]**
+![Formulário de agendamento](imagens/agendamento-form.png)
 
 ### 8.3. Editando um agendamento
 
@@ -270,7 +268,7 @@ Para acessar:
 
 Após o registro, as informações poderão ser consultadas conforme as permissões do usuário.
 
-**[Inserir imagem: formulário de atendimento]**
+![Formulário de atendimento](imagens/atendimento.png)
 
 ## 10. Gerenciamento de procedimentos
 
@@ -285,7 +283,7 @@ Para acessar:
 
 Administradores autorizados podem cadastrar e editar procedimentos.
 
-**[Inserir imagem: listagem de procedimentos]**
+![Listagem de procedimentos](imagens/procedimentos.png)
 
 ## 11. Relatórios
 
@@ -305,7 +303,7 @@ Quando disponíveis, as opções de exportação permitem:
 
 Os relatórios gerados também podem ser consultados no histórico apresentado na página.
 
-**[Inserir imagem: tela de relatórios]**
+![Tela de relatórios](imagens/relatorios.png)
 
 ## 12. Gerenciamento de usuários
 
@@ -321,7 +319,7 @@ Para acessar:
 
 O administrador também pode ativar ou desativar contas, conforme as operações disponibilizadas.
 
-**[Inserir imagem: gerenciamento de usuários]**
+![Gerenciamento de usuários](imagens/usuarios.png)
 
 ## 13. Auditoria
 
@@ -335,7 +333,7 @@ Para consultar:
 2. Visualize os registros apresentados;
 3. Consulte as informações disponíveis.
 
-**[Inserir imagem: tela de auditoria]**
+![Tela de auditoria](imagens/auditoria.png)
 
 ## 14. Configurações
 
@@ -348,7 +346,7 @@ Para acessar:
 3. Realize as alterações permitidas;
 4. Salve as modificações, quando aplicável.
 
-**[Inserir imagem: configurações do sistema]**
+![Configurações do sistema](imagens/configuracoes.png)
 
 ## 15. Encerrando a sessão
 
