@@ -195,7 +195,7 @@ Para acessar:
 3. Consulte os registros apresentados;
 4. Utilize as opções de gerenciamento disponíveis, quando autorizado.
 
-![Tratamentos do paciente](imagens/tratamentos.png)
+![Tratamentos do paciente](imagens/tratamento.png)
 
 ## 7. Gerenciamento de dentistas
 
